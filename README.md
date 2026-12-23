@@ -47,28 +47,48 @@ npm run dev -- --host
 
 ### 支援語言
 
-| 語言 | 代碼 | 選單顯示 |
-| --- | --- | --- |
-| 英文（美國） | `en-US` | English |
-| 繁體中文 | `zh-TW` | 繁體中文 |
-| 簡體中文 | `zh-CN` | 简体中文 |
-| 日文 | `ja-JP` | 日本語 |
-| 韓文 | `ko-KR` | 한국어 |
-| 德文 | `de-DE` | Deutsch |
-| 法文 | `fr-FR` | Français |
-| 義大利文 | `it-IT` | Italiano |
-| 印尼文 | `id` | Bahasa Indonesia |
-| 泰文 | `th` | ไทย |
-| 越南文 | `vi` | Tiếng Việt |
+| 語言 | 代碼 | 選單顯示 | 網址 |
+| --- | --- | --- | --- |
+| 英文（美國） | `en-US` | English | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=en-US> |
+| 繁體中文 | `zh-TW` | 繁體中文 | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=zh-TW> |
+| 簡體中文 | `zh-CN` | 简体中文 | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=zh-CN> |
+| 日文 | `ja-JP` | 日本語 | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=ja-JP> |
+| 韓文 | `ko-KR` | 한국어 | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=ko-KR> |
+| 德文 | `de-DE` | Deutsch | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=de-DE> |
+| 法文 | `fr-FR` | Français | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=fr-FR> |
+| 義大利文 | `it-IT` | Italiano | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=it-IT> |
+| 印尼文 | `id` | Bahasa Indonesia | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=id> |
+| 泰文 | `th` | ไทย | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=th> |
+| 越南文 | `vi` | Tiếng Việt | <https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=vi> |
+
+### 多語系網址
+
+在網址加上 `?lang=語言代碼` 即可指定語言，適合分享給特定語系的使用者，或放在各語系的商店頁、社群貼文中。各語言網址見上方表格。
+
+```text
+https://sunkeeper316.github.io/sunkeeper_studio_website/?lang=ja-JP
+```
+
+- 可以只寫主要語言，例如 `?lang=ja`、`?lang=fr` 也有效；中文的 `?lang=zh-Hant`、`?lang=zh-Hans` 會分別對應繁體、簡體。
+- 可以和 Web 寬版參數一起使用，順序不限：
+
+  ```text
+  https://sunkeeper316.github.io/sunkeeper_studio_website/?view=web&lang=en-US
+  ```
+
+- 不支援的語言代碼會被忽略，改用瀏覽器語言自動選擇。
+- 從右上角下拉選單切換語言時，網址的 `lang` 參數會跟著更新（不會重新整理頁面），直接複製網址分享即可。
+- 本機開發時同樣適用，例如 `http://localhost:5173/?lang=ko-KR`。
 
 ### 自動選擇語言
 
-開啟網站時，會讀取瀏覽器語言（`navigator.language`）自動選擇語言；手機瀏覽器回報的就是手機的系統語言。
+網址沒有 `?lang=` 參數時，會讀取瀏覽器語言（`navigator.language`）自動選擇語言；手機瀏覽器回報的就是手機的系統語言。
 
 - 依主要語言比對，例如 `ja`、`ja-JP` 都會顯示日文，`fr-CA` 會顯示法文。
 - 中文會再分繁簡：`zh-CN`、`zh-Hans`、`zh-SG` 顯示簡體中文，其他中文（如 `zh-TW`、`zh-HK`、`zh-Hant`）顯示繁體中文。
 - 不支援的語言，以及缺少的翻譯字串，都會使用英文（`en-US`）。
-- 使用者可從右上角的語言下拉選單手動切換；切換時會同步更新 `<html lang>`。
+- 優先順序：網址 `?lang=` 參數 > 瀏覽器語言 > 英文。
+- 使用者可從右上角的語言下拉選單手動切換；切換時會同步更新 `<html lang>` 與網址的 `lang` 參數。
 
 ### 遊戲／App 名稱規則
 

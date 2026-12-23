@@ -204,11 +204,11 @@ export const languages = [
   { code: 'vi', label: 'Tiếng Việt' }
 ];
 
-const getBrowserLanguage = () => {
-  const lang = navigator.language || navigator.userLanguage;
-  if (!lang) return 'zh-TW';
+// Map any language tag (e.g. 'ja', 'fr-CA', 'zh-Hant') to a supported locale code, or null.
+const resolveLanguage = (lang) => {
+  if (!lang) return null;
 
-  const lowerLang = lang.toLowerCase();
+  const lowerLang = lang.toLowerCase().replace('_', '-');
   if (lowerLang.startsWith('zh')) {
     if (lowerLang.includes('cn') || lowerLang.includes('hans') || lowerLang.includes('sg')) {
       return 'zh-CN';
@@ -219,10 +219,21 @@ const getBrowserLanguage = () => {
   const primary = lowerLang.split('-')[0];
   if (primary === 'in') return 'id'; // legacy Indonesian code
   const match = languages.find(({ code }) => code.toLowerCase().split('-')[0] === primary);
-  return match ? match.code : 'en-US';
+  return match ? match.code : null;
 };
 
-const initialLocale = getBrowserLanguage();
+// Priority: ?lang= URL parameter > browser language > English.
+const getInitialLanguage = () => {
+  if (typeof window !== 'undefined') {
+    const fromUrl = resolveLanguage(new URLSearchParams(window.location.search).get('lang'));
+    if (fromUrl) return fromUrl;
+  }
+  const browserLang = typeof navigator !== 'undefined' ? navigator.language || navigator.userLanguage : null;
+  if (!browserLang) return 'zh-TW';
+  return resolveLanguage(browserLang) || 'en-US';
+};
+
+const initialLocale = getInitialLanguage();
 if (typeof document !== 'undefined') document.documentElement.lang = initialLocale;
 
 const i18n = createI18n({

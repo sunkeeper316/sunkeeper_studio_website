@@ -35,6 +35,11 @@ onBeforeUnmount(() => webLayoutMediaQuery.removeEventListener('change', updateWe
 const changeLang = (lang) => {
   locale.value = lang;
   document.documentElement.lang = lang;
+
+  // Keep ?lang= in the address bar so the current page can be shared in this language.
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', lang);
+  window.history.replaceState(null, '', url);
 };
 </script>
 
