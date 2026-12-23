@@ -316,29 +316,35 @@ p {
   -webkit-backdrop-filter: blur(12px);
 }
 
-.lang-switcher button {
+.lang-switcher .lang-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.lang-switcher select {
+  appearance: none;
+  -webkit-appearance: none;
   background: none;
   border: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
-  padding: 4px;
-}
-
-.lang-switcher button:hover {
-  color: var(--text-primary);
-}
-
-.lang-switcher button.active {
   color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
   font-weight: 700;
+  padding: 2px 4px;
+  outline: none;
 }
 
-.lang-switcher .divider {
-  color: var(--glass-border);
-  font-size: 0.9rem;
+.lang-switcher select:focus-visible {
+  outline: 2px solid var(--primary);
+  border-radius: 6px;
+}
+
+.lang-switcher option {
+  color: #222;
+  background: #fff;
 }
 
 /* Wider, responsive presentation for links opened with ?view=web */
@@ -443,7 +449,7 @@ p {
     z-index: 50;
   }
   
-  .lang-switcher button {
+  .lang-switcher select {
     font-size: 0.85rem;
   }
 }

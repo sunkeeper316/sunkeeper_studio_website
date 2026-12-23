@@ -41,6 +41,79 @@ Web 寬版會顯示 App 與遊戲的介紹文字。請注意參數是 `?view=web
 npm run dev -- --host
 ```
 
+## 多語系
+
+網站使用 [vue-i18n](https://vue-i18n.intlify.dev/)，翻譯與語言設定都在 `src/i18n.js`。
+
+### 支援語言
+
+| 語言 | 代碼 | 選單顯示 |
+| --- | --- | --- |
+| 英文（美國） | `en-US` | English |
+| 繁體中文 | `zh-TW` | 繁體中文 |
+| 簡體中文 | `zh-CN` | 简体中文 |
+| 日文 | `ja-JP` | 日本語 |
+| 韓文 | `ko-KR` | 한국어 |
+| 德文 | `de-DE` | Deutsch |
+| 法文 | `fr-FR` | Français |
+| 義大利文 | `it-IT` | Italiano |
+| 印尼文 | `id` | Bahasa Indonesia |
+| 泰文 | `th` | ไทย |
+| 越南文 | `vi` | Tiếng Việt |
+
+### 自動選擇語言
+
+開啟網站時，會讀取瀏覽器語言（`navigator.language`）自動選擇語言；手機瀏覽器回報的就是手機的系統語言。
+
+- 依主要語言比對，例如 `ja`、`ja-JP` 都會顯示日文，`fr-CA` 會顯示法文。
+- 中文會再分繁簡：`zh-CN`、`zh-Hans`、`zh-SG` 顯示簡體中文，其他中文（如 `zh-TW`、`zh-HK`、`zh-Hant`）顯示繁體中文。
+- 不支援的語言，以及缺少的翻譯字串，都會使用英文（`en-US`）。
+- 使用者可從右上角的語言下拉選單手動切換；切換時會同步更新 `<html lang>`。
+
+### 遊戲／App 名稱規則
+
+- 「超級暗棋」只有繁體、簡體使用中文名稱（超級暗棋／超级暗棋），其他語言一律使用 `SuperBanqi`。
+- 「下去吧卡皮巴拉」同樣只有繁體、簡體使用中文名稱，其他語言使用 `Capy Down`。
+- PicClip、PicGrids、ThunderForce 在所有語言都使用英文名稱，直接寫在 `src/App.vue`，不經過翻譯。
+
+### 新增或修改文案
+
+1. 在 `src/i18n.js` 的 `messages` 中，**每一種語言**都加上相同的 key，例如：
+
+   ```js
+   'en-US': {
+     new_app_description: 'A short description of the new app.',
+   },
+   'zh-TW': {
+     new_app_description: '新 App 的簡短介紹。',
+   },
+   // ...其他語言也要加
+   ```
+
+2. 在 `src/App.vue` 用 `$t('key')` 顯示：
+
+   ```vue
+   <div class="app-description">{{ $t('new_app_description') }}</div>
+   ```
+
+   屬性（如 `alt`、`aria-label`）要用 `:` 綁定，才會跟著語言切換：
+
+   ```vue
+   :aria-label="`${$t('super_banqi_name')} on the App Store（在新分頁開啟）`"
+   ```
+
+### 新增語言
+
+1. 在 `src/i18n.js` 的 `messages` 加入新語言代碼，並補齊所有 key 的翻譯。
+2. 在同一檔案的 `languages` 陣列加入 `{ code: '代碼', label: '該語言的自稱' }`，下拉選單就會出現這個語言，自動選擇語言也會一併生效。
+
+### 測試語系
+
+1. 執行 `npm run dev` 並開啟網站。
+2. 從右上角下拉選單逐一切換語言，確認文案正確、長句子沒有跑版。
+3. 測試自動選擇語言（Chrome）：開啟開發者工具 → `Cmd+Shift+P`（Windows 為 `Ctrl+Shift+P`）輸入 `sensors` → 在 **Locale** 填入語言代碼（如 `ja-JP`、`th`、`es-ES`）→ 重新整理頁面。
+4. 用手機測試時，可執行 `npm run dev -- --host`，再用手機開啟終端機顯示的區網網址，並切換手機系統語言確認。
+
 ## 建置與預覽正式版本
 
 ```bash

@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { languages } from './i18n';
 
 const { locale } = useI18n();
 
@@ -33,16 +34,18 @@ onBeforeUnmount(() => webLayoutMediaQuery.removeEventListener('change', updateWe
 
 const changeLang = (lang) => {
   locale.value = lang;
+  document.documentElement.lang = lang;
 };
 </script>
 
 <template>
   <div class="lang-switcher">
-    <button :class="{ active: locale === 'zh-TW' }" @click="changeLang('zh-TW')">繁</button>
-    <span class="divider">|</span>
-    <button :class="{ active: locale === 'zh-CN' }" @click="changeLang('zh-CN')">简</button>
-    <span class="divider">|</span>
-    <button :class="{ active: locale === 'en' }" @click="changeLang('en')">EN</button>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" class="lang-icon">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Zm0 0h18M12 3c2.5 2.7 3.75 5.7 3.75 9S14.5 18.3 12 21c-2.5-2.7-3.75-5.7-3.75-9S9.5 5.7 12 3Z" />
+    </svg>
+    <select :value="locale" aria-label="Language" @change="changeLang($event.target.value)">
+      <option v-for="lang in languages" :key="lang.code" :value="lang.code">{{ lang.label }}</option>
+    </select>
   </div>
 
   <div class="container" :class="{ 'web-layout': isWebView }">
@@ -125,11 +128,11 @@ const changeLang = (lang) => {
           </div>
           <div v-if="isWebView" class="app-description">{{ $t('super_banqi_description') }}</div>
           <div class="store-links">
-            <a :href="superBanqiAppStoreLink" class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="超級暗棋 on the App Store（在新分頁開啟）">
+            <a :href="superBanqiAppStoreLink" class="store-btn" target="_blank" rel="noopener noreferrer" :aria-label="`${$t('super_banqi_name')} on the App Store（在新分頁開啟）`">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.32.03-1.75-.79-3.27-.79-1.53 0-2 .77-3.25.82-1.3.05-2.29-1.32-3.13-2.54C4.31 17 3 12.5 4.79 9.39a4.86 4.86 0 0 1 4.14-2.5c1.29-.03 2.51.87 3.27.87.75 0 2.17-1.08 3.66-.92a4.71 4.71 0 0 1 3.7 2.01 4.6 4.6 0 0 0-2.18 3.83 4.48 4.48 0 0 0 2.7 4.1 11.05 11.05 0 0 1-1.37 2.72ZM13.08 3.21A4.4 4.4 0 0 1 15.93 1a4.22 4.22 0 0 1-1 3.09 3.69 3.69 0 0 1-2.92 1.4 4.18 4.18 0 0 1 1.07-2.28Z" /></svg>
               App Store
             </a>
-            <a :href="superBanqiGooglePlayLink" class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="超級暗棋 on Google Play（在新分頁開啟）">
+            <a :href="superBanqiGooglePlayLink" class="store-btn" target="_blank" rel="noopener noreferrer" :aria-label="`${$t('super_banqi_name')} on Google Play（在新分頁開啟）`">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.18 2.14a1.8 1.8 0 0 0-.68 1.42v16.88c0 .56.25 1.06.66 1.39l9.49-9.85-9.47-9.84Zm10.7 8.57 2.42-2.51L5.79 2.35l8.09 8.36Zm3.92-1.67-2.69 2.79 2.71 2.8 3.27-1.82c1.21-.67 1.21-1.77 0-2.45L17.8 9.04ZM5.76 21.67l10.56-5.87-2.44-2.52-8.12 8.39Z" /></svg>
               Google Play
             </a>
